@@ -28,6 +28,10 @@ public class ConectServer : MonoBehaviourPunCallbacks
 		ServerManager._offlineMode = true;
 		ServerManager._inRoom = false;
 		ServerManager._onDisconnected = false;
+		// GameMode 2 is the source project's open sandbox mode; it exposes the
+		// locally available inventory without requiring purchases or an account.
+		PlayerPrefs.SetInt("GameMode", 2);
+		PlayerPrefs.Save();
 		SceneManager.LoadScene(1);
 	}
 
