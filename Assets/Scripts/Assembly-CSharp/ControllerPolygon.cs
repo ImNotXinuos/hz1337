@@ -138,6 +138,23 @@ public class ControllerPolygon : MonoBehaviour
 		TimeAll_Mod1 = 60;
 		TimeAll_Mod2 = 15;
 		_prizSuperTake = false;
+		// In the local sandbox, start the endless target range automatically.
+		// The existing enemy prefab already has head/body/leg hitboxes and the
+		// existing weapon raycast calls HitEnemy(), which respawns the next target.
+		if (ServerManager._offlineMode && PlayerPrefs.GetInt("GameMode") == 2)
+		{
+			_modeGame = 2;
+			StartCoroutine(StartOfflineTraining());
+		}
+	}
+
+	private IEnumerator StartOfflineTraining()
+	{
+		yield return new WaitForSeconds(0.75f);
+		if (!playing && EnemyPrefab != null && SpawnersEnemy != null && SpawnersEnemy.Length > 0)
+		{
+			PereclGame();
+		}
 	}
 
 	public static void PereclGame()
