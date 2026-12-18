@@ -20,6 +20,11 @@ public class ControllerGameServer : MonoBehaviourPunCallbacks
 
 	private void Awake()
 	{
+		// Offline training must never try to rejoin a stale Photon room.
+		if (ServerManager._offlineMode)
+		{
+			ServerManager._inRoom = false;
+		}
 		if (ServerManager._inRoom & !PhotonNetwork.InRoom)
 		{
 			PhotonNetwork.JoinRoom(ServerManager._nameRoom);
@@ -42,12 +47,13 @@ public class ControllerGameServer : MonoBehaviourPunCallbacks
 		if (_spawnPlayer)
 		{
 			int num = Random.Range(0, Spawners.Length);
-			if (ServerManager._inRoom)
+			if (ServerManager._inRoom && !ServerManager._offlineMode)
 			{
 				_player = PhotonNetwork.Instantiate(PlayerPrefab.name, Spawners[num].transform.position, Spawners[num].transform.localRotation, 0).GetComponentInChildren<PlayerController>();
 			}
 			else
 			{
+				// Local instance: no Photon connection or room is required.
 				_player = Object.Instantiate(PlayerPrefab, Spawners[num].transform.position, Spawners[num].transform.localRotation).GetComponentInChildren<PlayerController>();
 			}
 		}
