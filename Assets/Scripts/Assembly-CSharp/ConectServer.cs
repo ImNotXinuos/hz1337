@@ -23,7 +23,15 @@ public class ConectServer : MonoBehaviourPunCallbacks
 
 	private void Start()
 	{
-		ServerManager._serverActive = _serverActive;
+		// This build is a local/offline training sandbox. Never initialize Photon
+		// or wait for the upstream multiplayer service.
+		ServerManager._serverActive = false;
+		ServerManager._offlineMode = true;
+		ServerManager._inRoom = false;
+		ServerManager._onDisconnected = false;
+		SceneManager.LoadScene(1);
+		return;
+
 		if (ServerManager._onDisconnected)
 		{
 			DisconectWindow.SetActive(value: true);
