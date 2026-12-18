@@ -262,7 +262,8 @@ public class PlayerController : MonoBehaviour
 	private void Start()
 	{
 		_view = base.transform.parent.GetComponent<PhotonView>();
-		if (!_view.IsMine & ServerManager._inRoom)
+		// A local training player is controlled by this device even when Photon is absent.
+		if ((_view != null) && !_view.IsMine && ServerManager._inRoom && !ServerManager._offlineMode)
 		{
 			Camera.gameObject.SetActive(value: false);
 			CameraWeapon.gameObject.SetActive(value: false);
