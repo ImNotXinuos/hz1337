@@ -16,3 +16,17 @@ My contacts:
 
 
 [Video Review](https://youtu.be/59EL9Og1qyk?si=q5ZrOAcbEDiOlBVe)
+
+## Offline training fork
+
+This branch is configured for a local, single-player training build:
+- Starts in offline sandbox mode and does not connect to Photon.
+- Uses the existing local player controller and weapon system.
+- Automatically starts the endless target practice mode on the Polygon training arena.
+- Keeps the source project's locally available inventory catalog available in sandbox mode.
+
+### Build an Android APK
+
+Open the project with **Unity 2019.4.21f1** and install the Android Build Support module (SDK/NDK and OpenJDK). Then select **Build → Android → Build Offline APK** in the Unity Editor. The output path is `Build/StandKnife-Offline.apk`.
+
+The Unity Editor and Android build modules are required; this repository branch contains the build configuration and editor build script, not a prebuilt APK.
