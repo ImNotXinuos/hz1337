@@ -59,6 +59,11 @@ public class ControllerServer : MonoBehaviourPunCallbacks
 
 	public void CreateRoom()
 	{
+		if (ServerManager._offlineMode || PlayerPrefs.GetInt("GameMode") == 2)
+		{
+			StartCoroutine(LobbyError("В офлайн-тренировке онлайн недоступен."));
+			return;
+		}
 		if (RoomName.text.Length > 3)
 		{
 			RoomOptions roomOptions = new RoomOptions();
@@ -80,6 +85,11 @@ public class ControllerServer : MonoBehaviourPunCallbacks
 
 	public void JoinRoom()
 	{
+		if (ServerManager._offlineMode || PlayerPrefs.GetInt("GameMode") == 2)
+		{
+			StartCoroutine(LobbyError("В офлайн-тренировке онлайн недоступен."));
+			return;
+		}
 		if (RoomName.text.Length > 3)
 		{
 			PhotonNetwork.JoinRoom(RoomName.text);
@@ -126,6 +136,11 @@ public class ControllerServer : MonoBehaviourPunCallbacks
 
 	public void TryConect()
 	{
+		if (ServerManager._offlineMode || PlayerPrefs.GetInt("GameMode") == 2)
+		{
+			WarningPlayText.text = "Офлайн-тренировка: подключение отключено.";
+			return;
+		}
 		TryConectButton.SetActive(value: false);
 		WarningPlayText.text = "Подключение...";
 		PhotonNetwork.GameVersion = Application.version;
