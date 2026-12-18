@@ -30,3 +30,9 @@ This branch is configured for a local, single-player training build:
 Open the project with **Unity 2019.4.21f1** and install the Android Build Support module (SDK/NDK and OpenJDK). Then select **Build → Android → Build Offline APK** in the Unity Editor. The output path is `Build/StandKnife-Offline.apk`.
 
 The Unity Editor and Android build modules are required; this repository branch contains the build configuration and editor build script, not a prebuilt APK.
+
+### Build in GitHub Actions (without installing Unity on the phone)
+
+The workflow `Build offline Android APK` can build the APK on GitHub's runner. Before running it, add a repository Actions secret named `UNITY_LICENSE` containing the Unity license file contents. Then open **Actions → Build offline Android APK → Run workflow**, select `offline-training`, and start the run. When it succeeds, download the `StandKnife-Offline-APK` artifact from that run.
+
+A valid Unity license is required. The workflow does not bypass Unity licensing and cannot produce an APK until that secret is configured.
