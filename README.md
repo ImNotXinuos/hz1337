@@ -33,6 +33,8 @@ The Unity Editor and Android build modules are required; this repository branch 
 
 ### Build in GitHub Actions (without installing Unity on the phone)
 
-The workflow `Build offline Android APK` can build the APK on GitHub's runner. Before running it, add a repository Actions secret named `UNITY_LICENSE` containing the Unity license file contents. Then open **Actions → Build offline Android APK → Run workflow**, select `offline-training`, and start the run. When it succeeds, download the `StandKnife-Offline-APK` artifact from that run.
+The workflow `Generate Unity Personal License` is an experimental phone-friendly helper. First add two repository Actions secrets: `UNITY_EMAIL` (your Unity account email) and `UNITY_PASSWORD` (your Unity account password). Do not put either value in source files or chat. Then open **Actions → Generate Unity Personal License → Run workflow**, select `offline-training`, and start it. If Unity still accepts this legacy Personal activation flow, the run will produce a `Unity-Personal-License-ULF` artifact. Download it, open the XML license file, and copy its complete contents into a new Actions secret named `UNITY_LICENSE`.
 
-A valid Unity license is required. The workflow does not bypass Unity licensing and cannot produce an APK until that secret is configured.
+After that, open **Actions → Build offline Android APK → Run workflow**, select `offline-training`, and start the build. When it succeeds, download the `StandKnife-Offline-APK` artifact.
+
+This activation helper relies on an older GameCI manual-activation flow. Unity no longer officially supports manual activation for Personal licenses, so it may fail even with correct credentials. It does not bypass Unity licensing. If activation fails, the build cannot proceed until a valid Personal license can be activated.
